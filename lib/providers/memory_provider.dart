@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:images_picker/images_picker.dart';
+import 'package:image_picker/image_picker.dart';
 import '../models/memory_item.dart';
 
 class MemoryProvider extends ChangeNotifier{
   final List _memories = [];
-  final ImagesPicker _picker = ImagesPicker();
+  final ImagePicker _picker = ImagePicker();
 
   List get memories => List.unmodifiable(_memories);
 

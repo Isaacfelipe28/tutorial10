@@ -10,7 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   provider: ^6.1.5+1
-  images_picker: ^1.2.3
+  image_picker: ^1.2.3
 
 dev_dependencies:
   flutter_test:

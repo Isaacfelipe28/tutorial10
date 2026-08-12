@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/memory_provider.dart';
 import 'detail_screen.dart';
 
-class Homescreen extends StatelessWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
@@ -39,13 +39,33 @@ class Homescreen extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => DetailScreen(imagePath: item.imagePath),
+                  builder: (_) => DetailScreen(imagePath: memory.imagePath),
 
                 ),
               );
             },
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8.0),
+              child: Image.file(
+                File(memory.imagePath),
+                fit: BoxFit.cover,
+                cacheWidth: 300,
+                errorBuilder: (context, Error, StackTrace){
+                  return Container(
+                    color: Colors.grey[300],
+                    child: const Icon(Icons.broken_image, color: Colors.grey),
+                  );
+                },
+              ),
+            ),
+          );
+        },
 
-      )
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => memoryProvider.pickImages(),
+        icon: const Icon(Icons.add_a_photo), 
+        label: const Text('Adicionar Fotos')),
     );
   }
 }
